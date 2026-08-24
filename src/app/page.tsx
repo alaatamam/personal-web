@@ -1,372 +1,270 @@
+import Image from "next/image";
+import Reveal from "@/components/Reveal";
+import SectionHeader from "@/components/SectionHeader";
+import { Qamar, MiniBloom } from "@/components/Motifs";
+import { entries, type Entry } from "@/lib/entries";
+import { SectorTag, TagRow } from "@/components/Tags";
+import IntroGate from "@/components/IntroGate";
+import Metrics, { type Metric } from "@/components/Metrics";
+import ScrollSpine from "@/components/ScrollSpine";
+import ClosingBloom from "@/components/ClosingBloom";
+
+/* ---------- DATA ---------- */
+
+const metrics: Metric[] = [
+  { label: "Countries reached", target: 140, context: "SDG dashboards, UNDCO", fill: 70, dots: true },
+  { label: "Records deduplicated", target: 32000, suffix: "+", context: "United Way of Mass Bay", fill: 85 },
+  { label: "Live users served", target: 60000, suffix: "+", context: "Code4Community apps", fill: 95 },
+  { label: "Biotech products catalogued", target: 2000, suffix: "+", context: "across 400+ startups", fill: 60 },
+  { label: "Raised for Sudan relief", target: 5000, prefix: "$", suffix: "+", context: "two charity galas", fill: 50 },
+];
+
+const spineSections = [
+  { id: "experience" },
+  { id: "projects" },
+  { id: "sidequests" },
+  { id: "coursework" },
+  { id: "skills" },
+  { id: "resume" },
+];
+
+const skills: { label: string; items: string[] }[] = [
+  { label: "Languages", items: ["Python", "Java", "JavaScript", "TypeScript", "R", "Bash", "Perl", "C++", "SQL", "PowerQuery"] },
+  { label: "Tools & Platforms", items: ["Git", "Docker", "AWS", "Databricks", "Azure", "Matlab", "Power BI", "Tableau"] },
+  { label: "Frameworks & Libraries", items: ["React", "Next.js", "React Native", "Angular", "Express", "Node.js", "TailwindCSS", "REST APIs"] },
+  { label: "Machine Learning", items: ["LangChain", "LlamaIndex", "FAISS", "Sentence Transformers", "Vector Databases", "RAG", "NLP"] },
+];
+
+/* ---------- PAGE ---------- */
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <div className="mx-auto max-w-3xl px-6 py-16">
-        {/* HERO */}
-        <header className="space-y-6">
-          <p className="text-sm text-zinc-600">Boston • Data Science • ML</p>
+    <main className="min-h-screen overflow-x-hidden">
+      <IntroGate>
+      {/* MASTHEAD — a full-bleed strip spanning the entire viewport width,
+          separate from the max-w-5xl wide zone below it */}
+      <Reveal>
+        <div className="border-b border-[var(--border)] bg-[var(--panel)]/50">
+          <p className="mx-auto max-w-5xl px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--civic)]">
+            Boston · Data Science · Machine Learning · Biotech · Global Health · Computational Medicine
+          </p>
+        </div>
+      </Reveal>
 
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Ala’a Tamam
+      {/* WIDE ZONE — hero and metrics break out of the reading column so the
+          site doesn't read as one uniform centered strip top to bottom */}
+      <div className="mx-auto max-w-5xl px-6 pt-12">
+        {/* HERO */}
+        <Reveal>
+        <header className="relative flex flex-col gap-10 lg:grid lg:grid-cols-[1fr_420px] lg:items-start lg:gap-10">
+          <div className="max-w-2xl space-y-6">
+          <h1 className="font-display flex items-center gap-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Ala&rsquo;a Tamam
+            <Qamar className="h-5 w-5 text-[var(--motif)] sm:h-6 sm:w-6" />
           </h1>
 
-          <p className="text-lg leading-relaxed text-zinc-700">
-            I work with complex data and real systems, and I enjoy the process of
-            making them make sense. I’ve built analytics pipelines, dashboards, and
-            ML-powered tools across global organizations, nonprofits, and public
-            institutions, often working end-to-end from raw data to something people
-            actually use.
+          <p className="text-lg leading-relaxed text-[var(--muted)]">
+            I am a data scientist and engineer interested in places where computation meets people, institutions and biology.
+            My work has taken me from building data systems across 140+ countries at the United Nations to reconstructing nonprofit
+            data infrastructure and using machine learning to study human health. I am drawn to problems that don&apos;t fit neatly
+            into one discipline -- where truly good engineering requires an understanding of the world that data and systems exist in.
+            Increasingly, that has pulled me towards computational medicine, global health and building technology that helps us understand complex human problems a little better.
           </p>
 
-          <p className="text-sm text-zinc-600">
-            Currently seeking post-graduate data science and machine learning roles.
+          <p className="text-sm leading-relaxed text-[var(--muted-dim)]">
+            The hibiscus you opened to get here is karkade &mdash; Sudan&rsquo;s
+            national drink, and a small thread of home running through this site.
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <p className="font-mono text-sm text-[var(--muted-dim)]">
+            Currently Sr. Manager of Data Science &amp; Analytics at United Way
+            of Massachusetts Bay.
+          </p>
+
+          <nav className="flex flex-wrap gap-2 pt-2">
             <a
               href="#experience"
-              className="rounded-xl bg-zinc-900 px-4 py-2 text-sm text-white hover:bg-zinc-800"
+              className="rounded-lg bg-[var(--text)] px-4 py-2 font-mono text-xs uppercase tracking-wide text-[var(--bg)] transition hover:opacity-90"
             >
               Experience
             </a>
-            <a
-              href="#projects"
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
+            {[
+              ["#projects", "Projects"],
+              ["#sidequests", "Side quests"],
+              ["#coursework", "Coursework"],
+              ["#skills", "Skills"],
+              ["#resume", "Resume"],
+              ["mailto:tamamalaa22@gmail.com", "Email"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-lg border border-[var(--border)] px-4 py-2 font-mono text-xs uppercase tracking-wide text-[var(--muted)] transition hover:border-[var(--civic)] hover:text-[var(--text)]"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          </div>
+
+          <div className="relative mx-auto w-72 shrink-0 pt-10 sm:w-80 lg:mx-0 lg:w-full lg:pt-16">
+            {/* HERITAGE WATERMARK — large, behind the photos, rising above
+                their top edge so it reads as a backdrop rather than clutter */}
+            <span
+              className="heritage-watermark font-arabic absolute -top-6 right-0 z-0 text-[7rem] opacity-[0.14] sm:text-[8rem] lg:-top-10 lg:text-[9rem]"
+              aria-hidden="true"
             >
-              Projects
-            </a>
-            <a
-              href="#sidequests"
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
-            >
-              Side quests
-            </a>
-            <a
-              href="#coursework"
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
-            >
-              Coursework
-            </a>
-            <a
-              href="#resume"
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
-            >
-              Resume
-            </a>
-            <a
-              href="mailto:tamam.a@northeastern.edu"
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
-            >
-              Email
-            </a>
+              آلاء
+            </span>
+
+            {/* SECOND PHOTO — sits behind, peeking out past the first photo's
+                bottom-right corner */}
+            <div className="absolute bottom-0 right-0 z-10 w-[62%] translate-x-[16%] translate-y-[20%] lg:translate-x-[50%] lg:translate-y-[45%]">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-2 -right-2 h-full w-full rounded-2xl border-2 border-[var(--academic)]"
+                style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px))" }}
+              />
+              <div
+                className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-[0_20px_50px_-20px_rgba(107,42,99,0.45)]"
+                style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px))" }}
+              >
+                <Image
+                  src="/alaa-podium.jpg"
+                  alt="Ala'a Tamam speaking on a panel for the White Nile Youth Association"
+                  width={441}
+                  height={700}
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* FIRST PHOTO — primary, overlaps the second at its bottom-right */}
+            <div className="relative z-20 w-[78%]">
+              <div
+                aria-hidden="true"
+                className="absolute -right-3 -top-3 h-full w-full rounded-2xl border-2 border-[var(--civic)]"
+                style={{ clipPath: "polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%)" }}
+              />
+              <div
+                className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-[0_24px_60px_-24px_rgba(195,28,77,0.4)]"
+                style={{ clipPath: "polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%)" }}
+              >
+                <Image
+                  src="/alaa-grad.jpg"
+                  alt="Ala'a Tamam at her Northeastern University graduation"
+                  width={880}
+                  height={1000}
+                  priority
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </header>
+        </Reveal>
 
+        {/* METRICS RAIL — steeping-tea vessels that fill and count up as they
+            scroll into view, tying the data story to the karkade motif */}
+        <Reveal delay={80}>
+          <div className="mt-16">
+            <Metrics items={metrics} />
+          </div>
+        </Reveal>
+      </div>
+
+      {/* READING ZONE — the detail sections stay in a narrower column so
+          the long-form text underneath the wide hero stays easy to read */}
+      <div className="mx-auto max-w-3xl px-6 pt-20 pb-16">
+      <ScrollSpine sections={spineSections}>
         {/* EXPERIENCE */}
         <section id="experience" className="mt-20">
-          <h2 className="text-xl font-semibold">Experience</h2>
-
-          <div className="mt-6 space-y-6">
-            <ExperienceItem
-              role="Data Science and Artificial Intelligence Intern"
-              org="United Nations Development Coordination Office"
-              time="Oct 2025 – Present"
-              desc="Member of Digital Solutions Laboratory. I engineer ETL pipelines and analytics infrastructure spanning 140 countries, producing SDG-aligned indicators and real-time Power BI dashboards to support monitoring and evaluation across UN country teams."
-              tech={["Python", "SQL", "Power Query", "Power BI"]}
-            />
-
-            <ExperienceItem
-              role="Data Science Co-op"
-              org="United Way of Massachusetts Bay"
-              time="Jul – Dec 2025"
-              desc="Designed end-to-end data quality pipelines for donor and program data, deduplicating 32,000+ records and improving data accuracy while stabilizing legacy systems used by finance and operations."
-              tech={["SQL", "Python", "Java", "JavaScript", "Node.js"]}
-            />
-
-            <ExperienceItem
-              role="Research Intern"
-              org="Center for Human-Compatible AI (UC Berkeley)"
-              time="Jun – Sep 2025"
-              desc="Authored and presented research on AI safety and accountability in high-risk deployments, combining comparative case studies with independent technical study of graph-based methods."
-              tech={["Research", "Technical Writing", "Graph Methods"]}
-            />
-
-            <ExperienceItem
-              role="Biotech Data Scientist & Analyst"
-              org="Northeastern University"
-              time="May 2023 – Jul 2025"
-              desc="Contributed to a dataset cataloguing 2,000+ biotech products across 400+ startups, and conducted Python-based statistical analyses of cardiovascular therapies to assess treatment efficacy and clinical outcomes."
-              tech={["Python", "Statistical Analysis", "Data Curation"]}
-            />
-
-            <ExperienceItem
-              role="Data Science & Marketing Analytics Co-op"
-              org="ServiceNow"
-              time="Jul – Dec 2024"
-              desc="Automated reporting workflows with Excel VBA and built a Python pipeline using the YouTube API to extract and analyze metrics across 500+ videos."
-              tech={["Python", "Excel VBA", "YouTube API"]}
-            />
-
-            <ExperienceItem
-              role="Data Analytics Intern"
-              org="Office of U.S. Senator Elizabeth Warren"
-              time="May – Aug 2024"
-              desc="Built relational databases and developed visualizations of constituent opinions and issue trends to support internal analysis and decision-making."
-              tech={["SQL", "Relational Databases", "Data Visualization"]}
-            />
-
-            <ExperienceItem
-              role="Undergraduate Teaching Assistant"
-              org="Khoury College of Computer Science, Northeastern University"
-              time="Dec 2022 – Aug 2023"
-              desc="Teaching assistant for Discrete Structures (CS1800), supporting instruction, grading, and concept clarification."
-              tech={["Python", "Discrete Math", "Statistics", "Algorithms"]}
-            />
-
-            <ExperienceItem
-              role="Specialty Pharmacy Technician"
-              org="Walgreens"
-              time="Mar 2021 – Jan 2023"
-              desc="Prepared and verified prescriptions, ensured HIPAA compliance, processed insurance claims, and supported high-volume patient service."
-              tech={["HIPAA", "Claims Processing", "Inventory Management"]}
-            />
+          <SectionHeader label="Where I've worked" />
+          <div className="mt-6 space-y-4">
+            <EntryList items={entries.filter((e) => e.category === "experience")} />
           </div>
         </section>
 
         {/* PROJECTS */}
         <section id="projects" className="mt-20">
-          <h2 className="text-xl font-semibold">Projects</h2>
-
-          <div className="mt-6 space-y-8">
-            {/* Code4Community */}
-            <div className="rounded-2xl border border-zinc-200 p-5">
-              <h3 className="font-semibold">Code4Community</h3>
-
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                Full-stack developer building and deploying production web
-                applications for Boston-based nonprofits, with end-to-end ownership
-                across frontend, backend, and database architecture. Applications
-                collectively serve over 60,000 live users.
-              </p>
-
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-zinc-700">
-                <li>
-                  Built and deployed four full-stack applications using React,
-                  TypeScript, Node.js, and PostgreSQL, taking features from initial
-                  design through production.
-                </li>
-                <li>
-                  Developer on <span className="font-medium">Project Constellation</span>{" "}
-                  for <span className="font-medium">The Star Won’t Go Out</span>{" "}
-                  (founded by John Green), supporting families affected by childhood
-                  cancer.
-                </li>
-                <li>
-                  Developer on <span className="font-medium">Securing Safe Food</span>{" "}
-                  for the City of Boston, engineering features that streamline
-                  access to safe, nutritious food and connect providers with
-                  vulnerable communities.
-                </li>
-                <li>
-                  Currently developing the platform for{" "}
-                  <span className="font-medium">826 Boston</span>, building tools that
-                  support youth writing and literacy programs.
-                </li>
-              </ul>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["React", "TypeScript", "Node.js", "PostgreSQL"].map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-zinc-200 px-2.5 py-1 text-xs"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* CivicConnect */}
-            <div className="rounded-2xl border border-zinc-200 p-5">
-              <h3 className="font-semibold">CivicConnect</h3>
-
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                Full-stack developer and communications liaison on a GPT-powered
-                “digital intern” that helps congressional offices intake constituent
-                service requests, collect opinions, and generate analytics from daily
-                correspondence.
-              </p>
-
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-zinc-700">
-                <li>
-                  Implemented the chatbot using Python, Java, and Node.js to support
-                  intake workflows, approved talking points, and reporting outputs.
-                </li>
-                <li>
-                  Led technical and policy-facing presentations to congressional
-                  offices (including Congressman Moulton’s office), contributing to
-                  project adoption by the Chief Administrative Office of the House
-                  of Representatives.
-                </li>
-              </ul>
-
-              <div className="mt-4 flex flex-wrap gap-3 text-sm">
-                <a
-                  href="https://burnes.northeastern.edu/projects/civic-connect-congressional-chatbot/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline underline-offset-4 hover:text-black"
-                >
-                  Burnes Center feature
-                </a>
-                <a
-                  href="https://www.popvox.org/blog/civicconnect"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline underline-offset-4 hover:text-black"
-                >
-                  POPVOX article
-                </a>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["Python", "Java", "Node.js", "NLP", "APIs"].map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-zinc-200 px-2.5 py-1 text-xs"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* BigSister */}
-            <div className="rounded-2xl border border-zinc-200 p-5">
-              <h3 className="font-semibold">Big Sister App</h3>
-
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                Co-founded and led full-stack development of a campus safety platform
-                supporting real-time alerts, geospatial risk visualization, and secure
-                data storage for safety-focused use cases.
-              </p>
-
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-zinc-700">
-                <li>
-                  Architected the web application using Python, Java, and SQL, with a
-                  focus on secure workflows and data integrity.
-                </li>
-                <li>
-                  Built backend pipelines and application logic powering interactive
-                  heat maps, incident reporting, and resource matching to enable
-                  data-driven safety insights.
-                </li>
-              </ul>
-
-              <div className="mt-4 flex flex-wrap gap-3 text-sm">
-                <a
-                  href="https://www.khoury.northeastern.edu/channeling-experience-and-identity-first-year-khoury-students-build-anti-harassment-app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline underline-offset-4 hover:text-black"
-                >
-                  Khoury article
-                </a>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["Python", "Java", "SQL", "Geospatial", "Full-stack"].map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-zinc-200 px-2.5 py-1 text-xs"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <SectionHeader label="Projects" />
+          <div className="mt-6 space-y-4">
+            <EntryList items={entries.filter((e) => e.category === "project")} />
           </div>
         </section>
 
         {/* SIDE QUESTS */}
         <section id="sidequests" className="mt-20">
-          <h2 className="text-xl font-semibold">Passions & side quests</h2>
-
-          <div className="mt-6 rounded-2xl border border-zinc-200 p-5">
-            <h3 className="font-semibold">
-              Director of Fundraising & Technology — White Nile Youth Association
-            </h3>
-
-            <p className="mt-3 text-sm leading-relaxed text-zinc-700">
-              Built and maintain the organization’s website from the ground up (
-              <a
-                href="https://www.wnya.org"
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-4 hover:text-black"
-              >
-                wnya.org
-              </a>
-              ), manage the backend database and digital infrastructure, and lead
-              technical strategy for fundraising initiatives. Organized and executed
-              two large charity galas for Sudan, raising over $5,000 in total — first
-              for HRRDS and later for El-Fashir Relief through Sadagat USA.
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {[
-                "Web Development",
-                "Database Management",
-                "Fundraising Tech",
-                "Event Ops",
-                "Community Leadership",
-              ].map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-zinc-200 px-2.5 py-1 text-xs"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+          <SectionHeader label="Passions & side quests" />
+          <div className="mt-6 space-y-4">
+            <EntryList items={entries.filter((e) => e.category === "sidequest")} />
           </div>
         </section>
 
         {/* COURSEWORK */}
         <section id="coursework" className="mt-20">
-          <h2 className="text-xl font-semibold">Selected coursework</h2>
+          <SectionHeader label="Selected coursework" />
 
-          <div className="mt-6 rounded-2xl border border-zinc-200 p-5">
-            <p className="text-sm leading-relaxed text-zinc-700">
-              Throughout my undergraduate education, I’ve maintained a 3.85 GPA and
-              have been on the Dean’s List every semester. I’m also a member of
-              Northeastern University Honors. As a data science major, I pursued the
-              programmatic pathway to build a strong foundation as a developer, which
-              later translated into confidence and aptitude as a data scientist :)
+          <Reveal className="panel mt-6 p-5">
+            <p className="text-sm leading-relaxed text-[var(--muted)]">
+              I graduated summa cum laude with a 3.86 GPA and made Dean&rsquo;s
+              List every semester, and I&rsquo;m a member of Northeastern
+              University Honors. As a data science major with a concentration
+              in AI &amp; ML Engineering, I chose the programmatic pathway to
+              build a strong foundation as a developer first &mdash; it&rsquo;s
+              what gives me the confidence to work end-to-end as a data
+              scientist now.
             </p>
 
-            <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-zinc-700 sm:grid-cols-2">
-              <li>Machine Learning & Data Mining I</li>
-              <li>Algorithms & Data Structures</li>
-              <li>Database Design</li>
-              <li>Object-Oriented Design</li>
-              <li>Fundamentals of Computer Science I & II</li>
-              <li>Fundamentals of Data Science</li>
-              <li>Discrete Structures</li>
-              <li>Advanced Programming with Data</li>
-              <li>Advanced Statistics</li>
-              <li>Calculus Series</li>
-              <li>Artificial Intelligence 4 Impact</li>
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 font-mono text-xs text-[var(--muted)] sm:grid-cols-2">
+              {[
+                "Machine Learning & Data Mining I",
+                "Algorithms & Data Structures",
+                "Database Design",
+                "Object-Oriented Design",
+                "Fundamentals of Computer Science I & II",
+                "Fundamentals of Data Science",
+                "Discrete Structures",
+                "Advanced Programming with Data",
+                "Advanced Statistics",
+                "Biostatistics",
+                "Global Health",
+                "Calculus Series",
+                "Artificial Intelligence 4 Impact",
+              ].map((c) => (
+                <li key={c} className="flex items-center gap-2">
+                  <Qamar className="h-2.5 w-2.5 shrink-0 text-[var(--motif)]" />
+                  {c}
+                </li>
+              ))}
             </ul>
-          </div>
+          </Reveal>
+        </section>
+
+        {/* SKILLS */}
+        <section id="skills" className="mt-20">
+          <SectionHeader label="Technical skills" />
+
+          <Reveal className="panel mt-6 p-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {skills.map((group) => (
+                <div key={group.label}>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--muted-dim)]">
+                    {group.label}
+                  </p>
+                  <TagRow tags={group.items} />
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         {/* RESUME */}
         <section id="resume" className="mt-20">
-          <h2 className="text-xl font-semibold">Resume</h2>
+          <SectionHeader label="Resume" />
 
-          <div className="mt-6 rounded-2xl border border-zinc-200 p-5">
-            <p className="text-sm text-zinc-700">
+          <Reveal className="panel mt-6 p-5">
+            <p className="text-sm text-[var(--muted)]">
               For a detailed view of my experience and technical background:
             </p>
 
@@ -375,76 +273,122 @@ export default function Home() {
                 href="/Alaa_Tamam_Resume.docx"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-xl border border-zinc-200 px-4 py-2 text-sm hover:bg-zinc-50"
+                className="inline-block rounded-lg border border-[var(--border)] px-4 py-2 font-mono text-xs uppercase tracking-wide text-[var(--text)] transition hover:border-[var(--civic)]"
               >
-                View resume (PDF)
+                View resume
               </a>
             </div>
-          </div>
+          </Reveal>
         </section>
+      </ScrollSpine>
 
         {/* FOOTER */}
-        <footer className="mt-24 border-t border-zinc-200 pt-8 text-sm text-zinc-600">
-          <div className="flex gap-4">
-            <a href="https://github.com/alaatamam" className="hover:text-black">
+        <footer className="mt-24 border-t border-[var(--border)] pt-8 text-sm text-[var(--muted)]">
+          <div className="mb-8 flex justify-center">
+            <ClosingBloom />
+          </div>
+
+          <div className="flex flex-wrap gap-4 font-mono text-xs uppercase tracking-wide">
+            <a href="https://github.com/alaatamam" className="hover:text-[var(--civic)]">
               GitHub
             </a>
             <a
               href="https://www.linkedin.com/in/ala-a-tamam"
-              className="hover:text-black"
+              className="hover:text-[var(--civic)]"
             >
               LinkedIn
             </a>
             <a
-              href="mailto:tamam.a@northeastern.edu"
-              className="hover:text-black"
+              href="mailto:tamamalaa22@gmail.com"
+              className="hover:text-[var(--civic)]"
             >
-              tamam.a@northeastern.edu
+              tamamalaa22@gmail.com
             </a>
           </div>
 
-          <p className="mt-4">made with &lt;3 by Ala’a</p>
+          <p className="mt-4 font-mono text-xs text-[var(--muted-dim)]">
+            made with &lt;3 by Ala&rsquo;a
+          </p>
         </footer>
       </div>
+      </IntroGate>
     </main>
   );
 }
 
-/* COMPONENT */
-
-function ExperienceItem({
-  role,
-  org,
-  time,
-  desc,
-  tech,
-}: {
-  role: string;
-  org: string;
-  time: string;
-  desc: string;
-  tech: string[];
-}) {
+function EntryList({ items }: { items: Entry[] }) {
   return (
-    <div className="rounded-2xl border border-zinc-200 p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-semibold">{role}</h3>
-        <span className="text-sm text-zinc-600">{time}</span>
-      </div>
+    <>
+      {items.map((e) => (
+        <Reveal key={e.id} className={`panel sector-${e.sector} p-5`}>
+          <MiniBloom
+            className="mini-bloom pointer-events-none absolute bottom-4 left-4 h-5 w-5"
+            style={{ color: `var(--${e.sector})` }}
+          />
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-medium text-[var(--text)]">{e.title}</h3>
+                {e.current && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--civic)]/40 bg-[var(--civic-dim)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--civic)]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--civic)]" />
+                    Current
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 text-sm text-[var(--muted)]">{e.org}</p>
+            </div>
+            <div className="flex flex-col items-end gap-1.5">
+              {!e.roles && e.time && (
+                <span className="font-mono text-xs text-[var(--muted-dim)]">{e.time}</span>
+              )}
+              <SectorTag sector={e.sector} />
+            </div>
+          </div>
 
-      <p className="mt-1 text-sm text-zinc-600">{org}</p>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-700">{desc}</p>
+          {e.roles && (
+            <ul className="mt-3 space-y-1">
+              {e.roles.map((r) => (
+                <li
+                  key={r.title}
+                  className="flex flex-wrap items-baseline justify-between gap-x-3 border-l-2 border-[var(--border)] pl-3 text-xs"
+                >
+                  <span className="text-[var(--muted)]">{r.title}</span>
+                  <span className="font-mono text-[var(--muted-dim)]">{r.time}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tech.map((t) => (
-          <span
-            key={t}
-            className="rounded-full border border-zinc-200 px-2.5 py-1 text-xs"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{e.desc}</p>
+
+          {e.bullets && (
+            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[var(--muted)]">
+              {e.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          )}
+
+          {e.links && (
+            <div className="mt-3 flex flex-wrap gap-3 text-sm">
+              {e.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[var(--civic)] underline underline-offset-4 hover:text-[var(--text)]"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          )}
+
+          <TagRow tags={e.tech} />
+        </Reveal>
+      ))}
+    </>
   );
 }

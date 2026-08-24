@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffefb;
-  --foreground: #171717;
+  /* white base with a hibiscus (karkade) palette — Sudan's national drink,
+     replacing the desert-night palette entirely */
+  --bg: #fffaf8;
+  --panel: #fff3f0;
+  --panel-hover: #ffe8e2;
+  --border: #f0d3cb;
+  --border-soft: #f7e6e0;
+  --text: #2b1614;
+  --muted: #7d5852;
+  --muted-dim: #ab8983;
+
+  /* sector accents, drawn from the hibiscus flower itself */
+  --civic: #c31c4d;                /* hibiscus petal red */
+  --civic-dim: rgba(195, 28, 77, 0.12);
+  --academic: #6b2a63;             /* hibiscus throat, deep plum */
+  --academic-dim: rgba(107, 42, 99, 0.12);
+  --private: #c1892f;              /* stamen gold */
+  --private-dim: rgba(193, 137, 47, 0.12);
+
+  /* reserved for the qamar / shai / calligraphy motifs specifically */
+  --motif: #d1477a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-work-sans);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ffffff;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(107, 42, 99, 0.018) 0px, rgba(107, 42, 99, 0.018) 1px, transparent 1px, transparent 13px),
+    repeating-linear-gradient(-45deg, rgba(195, 28, 77, 0.015) 0px, rgba(195, 28, 77, 0.015) 1px, transparent 1px, transparent 13px);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-arabic {
+  font-family: var(--font-amiri), "Traditional Arabic", serif;
+}
+
+::selection {
+  background: var(--civic);
+  color: #fffaf8;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.panel:hover {
+  background: var(--panel-hover);
+}
+
+.mini-bloom {
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.panel:hover .mini-bloom,
+.panel:focus-within .mini-bloom {
+  opacity: 0.85;
+  transform: scale(1) rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-bloom {
+    transition: none;
+  }
+}
+
+.metric-vessel {
+  position: relative;
+  width: 0.85rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 0.55rem 0.55rem;
+}
+.metric-vessel-fill {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top, #f3d9b8 0%, #c81e3a 55%, #6e0d1f 100%);
+  transition: height 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heritage-watermark {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.07;
+  color: var(--civic);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* each sector gets its own cut corner, echoing the shai cross-stitch pieces
+   rather than three identical boxes distinguished only by a border color */
+.sector-civic {
+  border-left: 3px solid var(--civic);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.sector-academic {
+  border-left: 3px solid var(--academic);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+}
+.sector-private {
+  border-left: 3px solid var(--private);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.qamar-watermark {
+  position: absolute;
+  opacity: 0.1;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.tag-civic { color: var(--civic); background: var(--civic-dim); border: 1px solid rgba(195, 28, 77, 0.3); }
+.tag-academic { color: var(--academic); background: var(--academic-dim); border: 1px solid rgba(107, 42, 99, 0.3); }
+.tag-private { color: var(--private); background: var(--private-dim); border: 1px solid rgba(193, 137, 47, 0.3); }
+
+.metric-glow {
+  background: radial-gradient(120% 140% at 15% 0%, rgba(195, 28, 77, 0.08), transparent 60%);
+}
+
+/* calligraphy flourish — a drawn line that completes itself on hover, evoking a brush stroke */
+.flourish-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.panel:hover .flourish-path,
+.flourish-active .flourish-path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flourish-path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
 }
