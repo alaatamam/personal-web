@@ -8,6 +8,7 @@ import IntroGate from "@/components/IntroGate";
 import Metrics, { type Metric } from "@/components/Metrics";
 import ScrollSpine from "@/components/ScrollSpine";
 import ClosingBloom from "@/components/ClosingBloom";
+import ExperienceList from "@/components/ExperienceList";
 
 /* ---------- DATA ---------- */
 
@@ -181,7 +182,7 @@ export default function Home() {
         <section id="experience" className="mt-20">
           <SectionHeader label="Where I've worked" />
           <div className="mt-6 space-y-4">
-            <EntryList items={entries.filter((e) => e.category === "experience")} />
+            <ExperienceList items={entries.filter((e) => e.category === "experience")} />
           </div>
         </section>
 

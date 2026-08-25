@@ -116,6 +116,23 @@ body {
   transition: height 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.details-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.details-collapse.expanded {
+  grid-template-rows: 1fr;
+}
+.details-collapse > div {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .details-collapse {
+    transition: none;
+  }
+}
+
 .heritage-watermark {
   position: absolute;
   pointer-events: none;
