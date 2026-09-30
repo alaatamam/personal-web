@@ -16,7 +16,7 @@ export type Metric = {
 export default function Metrics({ items }: { items: Metric[] }) {
   return (
     <section
-      className="metric-glow relative overflow-hidden rounded-2xl border border-[var(--border)] px-5 py-6 sm:px-6"
+      className="metric-glow relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg)] px-5 py-7 shadow-[0_30px_70px_-35px_rgba(14,28,47,0.45)] sm:px-8 sm:py-8"
       aria-label="Career metrics"
     >
       <Qamar className="qamar-watermark -right-4 -top-6 h-28 w-28 text-[var(--motif)]" />
@@ -25,7 +25,7 @@ export default function Metrics({ items }: { items: Metric[] }) {
         Scale, at a glance
       </p>
 
-      <div className="flex flex-wrap gap-x-8 gap-y-6">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
         {items.map((m) => (
           <MetricCard key={m.label} metric={m} />
         ))}
@@ -39,7 +39,7 @@ function MetricCard({ metric }: { metric: Metric }) {
   const display = `${metric.prefix ?? ""}${value.toLocaleString()}${metric.suffix ?? ""}`;
 
   return (
-    <div ref={ref} className="flex min-w-[9rem] max-w-[13rem] items-end gap-3">
+    <div ref={ref} className="flex items-end gap-3">
       {metric.dots ? (
         <DotCluster total={metric.target} progress={progress} />
       ) : (

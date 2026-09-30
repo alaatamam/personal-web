@@ -1,27 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  /* white base with a hibiscus (karkade) palette — Sudan's national drink,
-     replacing the desert-night palette entirely */
-  --bg: #fffaf8;
-  --panel: #fff3f0;
-  --panel-hover: #ffe8e2;
-  --border: #f0d3cb;
-  --border-soft: #f7e6e0;
-  --text: #2b1614;
-  --muted: #7d5852;
-  --muted-dim: #ab8983;
+  /* the two Niles: a pale, silt-white base (the White Nile) with deep
+     Blue Nile accents, meeting the way they do at Khartoum */
+  --bg: #f7f9fb;
+  --panel: #eef3f8;
+  --panel-hover: #e3ebf4;
+  --border: #d3dde8;
+  --border-soft: #e5ecf3;
+  --text: #0e1c2f;
+  --muted: #475a70;
+  --muted-dim: #8193a7;
 
-  /* sector accents, drawn from the hibiscus flower itself */
-  --civic: #c31c4d;                /* hibiscus petal red */
-  --civic-dim: rgba(195, 28, 77, 0.12);
-  --academic: #6b2a63;             /* hibiscus throat, deep plum */
-  --academic-dim: rgba(107, 42, 99, 0.12);
-  --private: #c1892f;              /* stamen gold */
-  --private-dim: rgba(193, 137, 47, 0.12);
+  /* sector accents, drawn from the river itself */
+  --civic: #1f56b3;                /* Blue Nile */
+  --civic-dim: rgba(31, 86, 179, 0.1);
+  --academic: #127486;             /* where the two waters mix */
+  --academic-dim: rgba(18, 116, 134, 0.1);
+  --private: #2f7a4d;              /* the green riverbanks */
+  --private-dim: rgba(47, 122, 77, 0.1);
 
-  /* reserved for the qamar / shai / calligraphy motifs specifically */
-  --motif: #d1477a;
+  /* reserved for the qamar / confluence / calligraphy motifs specifically */
+  --motif: #3a78d8;
+
+  /* intro — night over Khartoum, so the white river can read as white */
+  --intro-bg: #0a1628;
+  --intro-land: #10233b;
+  --intro-border: #b9c8da;
+  --intro-text: #f2f5f9;
+  --intro-muted: #9aabc0;
+  --intro-white-nile: #f1eee6;
+  --intro-blue-nile: #4b8dff;
+  --intro-nile: #a9c6f2;
+}
+
+.nile-intro-scrim {
+  background: linear-gradient(to top, var(--intro-bg) 55%, transparent);
 }
 
 @theme inline {
@@ -47,8 +61,8 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    repeating-linear-gradient(45deg, rgba(107, 42, 99, 0.018) 0px, rgba(107, 42, 99, 0.018) 1px, transparent 1px, transparent 13px),
-    repeating-linear-gradient(-45deg, rgba(195, 28, 77, 0.015) 0px, rgba(195, 28, 77, 0.015) 1px, transparent 1px, transparent 13px);
+    repeating-linear-gradient(45deg, rgba(18, 116, 134, 0.018) 0px, rgba(18, 116, 134, 0.018) 1px, transparent 1px, transparent 13px),
+    repeating-linear-gradient(-45deg, rgba(31, 86, 179, 0.015) 0px, rgba(31, 86, 179, 0.015) 1px, transparent 1px, transparent 13px);
   color: var(--text);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -59,7 +73,7 @@ body {
 
 ::selection {
   background: var(--civic);
-  color: #fffaf8;
+  color: var(--bg);
 }
 
 .font-display {
@@ -82,18 +96,93 @@ body {
   background: var(--panel-hover);
 }
 
-.mini-bloom {
+.mini-mark {
   opacity: 0;
   transform: scale(0.4) rotate(-20deg);
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.panel:hover .mini-bloom,
-.panel:focus-within .mini-bloom {
+.panel:hover .mini-mark,
+.panel:focus-within .mini-mark {
   opacity: 0.85;
   transform: scale(1) rotate(0deg);
 }
 @media (prefers-reduced-motion: reduce) {
-  .mini-bloom {
+  .mini-mark {
+    transition: none;
+  }
+}
+
+/* LAB — a pinned field-note aesthetic, deliberately not the resume-panel
+   look used everywhere else (no clip-path notch, dashed border, tilt) */
+.lab-card {
+  position: relative;
+  background: var(--panel);
+  border: 1.5px dashed var(--border);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.lab-pin {
+  position: absolute;
+  top: -9px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(14, 28, 47, 0.35), inset -2px -2px 3px rgba(0, 0, 0, 0.25);
+}
+.lab-stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2rem 0.6rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 999px;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: rotate(-2deg);
+}
+.lab-stamp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+}
+.lab-log {
+  position: relative;
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+}
+.lab-log::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--border);
+}
+.lab-log-entry {
+  position: relative;
+  padding-bottom: 1rem;
+}
+.lab-log-entry:last-child {
+  padding-bottom: 0;
+}
+.lab-log-entry::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.3rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lab-log-dot, var(--civic));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-card {
     transition: none;
   }
 }
@@ -112,7 +201,7 @@ body {
 .metric-vessel-fill {
   position: absolute;
   inset: auto 0 0 0;
-  background: linear-gradient(to top, #f3d9b8 0%, #c81e3a 55%, #6e0d1f 100%);
+  background: linear-gradient(to top, #cfe2f7 0%, #3a78d8 55%, #10306b 100%);
   transition: height 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -165,12 +254,12 @@ body {
   pointer-events: none;
 }
 
-.tag-civic { color: var(--civic); background: var(--civic-dim); border: 1px solid rgba(195, 28, 77, 0.3); }
-.tag-academic { color: var(--academic); background: var(--academic-dim); border: 1px solid rgba(107, 42, 99, 0.3); }
-.tag-private { color: var(--private); background: var(--private-dim); border: 1px solid rgba(193, 137, 47, 0.3); }
+.tag-civic { color: var(--civic); background: var(--civic-dim); border: 1px solid rgba(31, 86, 179, 0.3); }
+.tag-academic { color: var(--academic); background: var(--academic-dim); border: 1px solid rgba(18, 116, 134, 0.3); }
+.tag-private { color: var(--private); background: var(--private-dim); border: 1px solid rgba(47, 122, 77, 0.3); }
 
 .metric-glow {
-  background: radial-gradient(120% 140% at 15% 0%, rgba(195, 28, 77, 0.08), transparent 60%);
+  background: radial-gradient(120% 140% at 15% 0%, rgba(31, 86, 179, 0.08), transparent 60%);
 }
 
 /* calligraphy flourish — a drawn line that completes itself on hover, evoking a brush stroke */
@@ -189,4 +278,135 @@ body {
     stroke-dashoffset: 0;
     transition: none;
   }
+}
+
+/* ---------- REDESIGN: NIGHT SECTIONS + MOTION ----------
+   The hero, the Sudan band and the closing section keep the intro's night
+   palette so the site reads as one continuous piece rather than an intro
+   bolted onto a resume. */
+
+.night {
+  --text: var(--intro-text);
+  --muted: var(--intro-muted);
+  --muted-dim: #6f839b;
+  --border: rgba(185, 200, 218, 0.16);
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-hover: rgba(255, 255, 255, 0.07);
+  --civic: var(--intro-blue-nile);
+  --motif: var(--intro-blue-nile);
+  background-color: var(--intro-bg);
+  background-image: radial-gradient(rgba(185, 200, 218, 0.07) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  color: var(--text);
+}
+
+/* animations wait while the intro is still playing over the page */
+[data-intro="playing"] .rise,
+[data-intro="playing"] .draw-in,
+[data-intro="playing"] .fade-in {
+  animation-play-state: paused;
+}
+
+.rise {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(4deg);
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade-in 1s ease forwards;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.draw-in {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: draw-in 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes draw-in {
+  to { stroke-dashoffset: 0; }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* cursor spotlight, fed by --mx / --my set on pointer move */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(58, 120, 216, 0.13), transparent 60%);
+  transition: opacity 0.3s ease;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.swap-in {
+  animation: swap-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes swap-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade-in,
+  .draw-in,
+  .marquee,
+  .scroll-cue,
+  .swap-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes map-ping {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-ping { animation: none; opacity: 0; }
 }

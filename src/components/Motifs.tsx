@@ -1,6 +1,7 @@
 /* ---------- MOTIFS ----------
    Rendered as generated SVG/CSS rather than static images:
    - Qamar (boba): the crescent-moon drop earring silhouette
+   - MiniConfluence: two strokes joining into one, the Blue and White Nile
    - CalligraphyFlourish: an abstract brush-stroke curve (not literal script,
      since rendering real Arabic calligraphy accurately needs more care than
      an approximation can offer) that draws itself in on hover
@@ -9,14 +10,14 @@
 export function Qamar({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M15.5 3.2a8.3 8.3 0 1 0 0 17.6 6.7 6.7 0 0 1 0-17.6Z" />
+      <path d="M15.5 3.2a9.5 9.5 0 1 0 0 17.6a12 12 0 0 1 0-17.6Z" />
       <circle cx="12.4" cy="20.4" r="0.9" opacity="0.7" />
       <circle cx="15.6" cy="21.3" r="0.65" opacity="0.45" />
     </svg>
   );
 }
 
-export function MiniBloom({
+export function MiniConfluence({
   className,
   style,
 }: {
@@ -25,10 +26,15 @@ export function MiniBloom({
 }) {
   return (
     <svg viewBox="-12 -12 24 24" className={className} style={style} aria-hidden="true">
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={a} cx={0} cy={-5} rx="2.1" ry="3.4" fill="currentColor" transform={`rotate(${a})`} />
-      ))}
-      <circle r="1.6" fill="var(--private)" />
+      {/* two streams meeting and running on as one, as the Niles do at Khartoum */}
+      <path
+        d="M-8 9 C-6 4 -2 1 0 -1 M8 8 C5 5 3 2 0 -1 M0 -1 C0 -5 1 -8 2 -11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle cy={-1} r="1.8" fill="var(--motif)" />
     </svg>
   );
 }

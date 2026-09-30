@@ -6,11 +6,14 @@ export default function Reveal({
   children,
   className = "",
   delay = 0,
+  style,
+  ...rest
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-}) {
+  style?: React.CSSProperties;
+} & React.HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [reducedMotion] = useState(
@@ -33,16 +36,23 @@ export default function Reveal({
     return () => obs.disconnect();
   }, []);
 
+  // Compose the caller's own transform (e.g. a hover tilt) with the reveal's
+  // translateY so both can apply at once without fighting over one property.
+  const revealTransform = visible ? "translateY(0)" : "translateY(18px)";
+  const combinedTransform = style?.transform ? `${revealTransform} ${style.transform}` : revealTransform;
+
   return (
     <div
       ref={ref}
       className={className}
+      {...rest}
       style={
         reducedMotion
-          ? undefined
+          ? style
           : {
+              ...style,
               opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(18px)",
+              transform: combinedTransform,
               transition: `opacity 0.7s ease ${delay}ms, transform 0.7s ease ${delay}ms`,
             }
       }

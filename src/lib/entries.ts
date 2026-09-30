@@ -29,6 +29,8 @@ export type Entry = {
   bullets?: string[];
   tech: string[];
   links?: { label: string; href: string }[];
+  /** the one number or fact a showcase card leads with */
+  highlight?: { value: string; label: string };
 };
 
 export const entries: Entry[] = [
@@ -158,6 +160,7 @@ export const entries: Entry[] = [
       "Currently building the platform for 826 Boston, supporting youth writing and literacy programs.",
     ],
     tech: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    highlight: { value: "60,000+", label: "live users across four shipped apps" },
     links: [
       { label: "The Star Won't Go Out", href: "https://www.tswgo.org/" },
       { label: "Securing Safe Food", href: "https://www.securingsafefood.org" },
@@ -176,6 +179,7 @@ export const entries: Entry[] = [
       "Led technical and policy-facing presentations to congressional offices, including Congressman Moulton's, contributing to adoption by the Chief Administrative Office of the House of Representatives.",
     ],
     tech: ["Python", "Java", "Node.js", "NLP", "APIs"],
+    highlight: { value: "U.S. House", label: "adopted by the Chief Administrative Office" },
     links: [
       { label: "Burnes Center feature", href: "https://burnes.northeastern.edu/projects/civic-connect-congressional-chatbot/" },
       { label: "POPVOX article", href: "https://www.popvox.org/blog/civicconnect" },
@@ -193,6 +197,7 @@ export const entries: Entry[] = [
       "Built backend pipelines and application logic powering interactive heat maps, incident reporting, and resource matching to enable data-driven safety insights.",
     ],
     tech: ["Python", "Java", "SQL", "Geospatial", "Full-stack"],
+    highlight: { value: "Co-founder", label: "real-time campus safety platform" },
     links: [
       {
         label: "Khoury article",

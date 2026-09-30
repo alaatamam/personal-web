@@ -1,48 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Hibiscus from "@/components/Hibiscus";
+import { useCallback, useEffect, useState } from "react";
+import IntroSequence from "@/components/IntroSequence";
 
-const BLOOM_MS = 3700;
 const REVEAL_MS = 1100;
+const SEEN_KEY = "intro-v2";
 
-type Phase = "closed" | "blooming" | "revealing" | "done";
+type Phase = "playing" | "revealing" | "done";
+
+function markSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {}
+}
+
+// lets page CSS hold its entrance animations until the intro hands off
+function setIntroFlag(playing: boolean) {
+  if (playing) document.documentElement.dataset.intro = "playing";
+  else delete document.documentElement.dataset.intro;
+}
 
 export default function IntroGate({ children }: { children: React.ReactNode }) {
   const [gateActive, setGateActive] = useState(false);
-  const [phase, setPhase] = useState<Phase>("closed");
+  const [phase, setPhase] = useState<Phase>("playing");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = sessionStorage.getItem("hibiscus-gate-v3");
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+    } catch {}
     if (reducedMotion || seen) return;
 
     const t = setTimeout(() => setGateActive(true), 0);
     document.body.style.overflow = "hidden";
+    setIntroFlag(true);
     return () => {
       clearTimeout(t);
       document.body.style.overflow = "";
+      setIntroFlag(false);
     };
   }, []);
 
-  function handleOpen() {
-    if (phase !== "closed") return;
-    setPhase("blooming");
-    setTimeout(() => {
-      setPhase("revealing");
-      document.body.style.overflow = "";
-      sessionStorage.setItem("hibiscus-gate-v3", "1");
-    }, BLOOM_MS);
-    setTimeout(() => {
-      setPhase("done");
-    }, BLOOM_MS + REVEAL_MS);
-  }
+  const handleFinish = useCallback(() => {
+    setPhase("revealing");
+    document.body.style.overflow = "";
+    setIntroFlag(false);
+    markSeen();
+    setTimeout(() => setPhase("done"), REVEAL_MS);
+  }, []);
 
-  function handleSkip() {
+  const handleSkip = useCallback(() => {
     setPhase("done");
     document.body.style.overflow = "";
-    sessionStorage.setItem("hibiscus-gate-v3", "1");
-  }
+    setIntroFlag(false);
+    markSeen();
+  }, []);
+
+  useEffect(() => {
+    if (!gateActive || phase === "done") return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") handleSkip();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [gateActive, phase, handleSkip]);
 
   const revealed = !gateActive || phase === "revealing" || phase === "done";
 
@@ -50,59 +72,33 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
     <>
       {gateActive && phase !== "done" && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[var(--bg)]"
+          className="fixed inset-0 z-50 bg-[var(--intro-bg)]"
+          role="dialog"
+          aria-label="Intro: who is Ala'a, and the Blue and White Nile meeting at Khartoum"
           style={{
             opacity: phase === "revealing" ? 0 : 1,
             pointerEvents: phase === "revealing" ? "none" : "auto",
-            transition: `opacity ${REVEAL_MS}ms ease`,
+            transform: phase === "revealing" ? "scale(1.06)" : "scale(1)",
+            transition: `opacity ${REVEAL_MS}ms ease, transform ${REVEAL_MS}ms cubic-bezier(0.4, 0, 1, 1)`,
           }}
         >
+          <IntroSequence onFinish={handleFinish} />
+
           <button
             type="button"
             onClick={handleSkip}
-            className="absolute right-5 top-5 rounded-lg border border-[var(--border)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--muted-dim)] transition hover:border-[var(--civic)] hover:text-[var(--text)]"
-            style={{
-              opacity: phase === "revealing" ? 0 : 1,
-              pointerEvents: phase === "revealing" ? "none" : "auto",
-              transition: "opacity 0.3s ease",
-            }}
+            className="absolute right-5 top-5 z-10 rounded-lg border border-[var(--intro-border)]/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--intro-muted)] transition hover:border-[var(--intro-text)] hover:text-[var(--intro-text)]"
           >
             Skip intro
           </button>
-
-          <div
-            style={{
-              transform: phase === "revealing" ? "scale(4.5)" : "scale(1)",
-              transition: `transform ${REVEAL_MS}ms cubic-bezier(0.4, 0, 1, 1)`,
-            }}
-          >
-            <button
-              type="button"
-              onClick={handleOpen}
-              aria-label={phase === "closed" ? "Open the bloom to enter the site" : "Bloom opening"}
-              className="rounded-full p-4"
-              style={{ cursor: phase === "closed" ? "pointer" : "default" }}
-            >
-              <Hibiscus bloom={phase !== "closed"} className="h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96" />
-            </button>
-          </div>
-
-          <p
-            className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--muted-dim)]"
-            style={{
-              opacity: phase === "closed" ? 1 : 0,
-              transition: "opacity 0.5s ease",
-            }}
-          >
-            Click to open
-          </p>
         </div>
       )}
 
       <div
         style={{
           opacity: revealed ? 1 : 0,
-          transform: revealed ? "scale(1)" : "scale(0.94)",
+          // "none" rather than scale(1): any transform would trap the fixed nav inside this wrapper
+          transform: revealed ? "none" : "scale(0.97)",
           transition: `opacity ${REVEAL_MS}ms ease, transform ${REVEAL_MS + 100}ms cubic-bezier(0.16, 1, 0.3, 1)`,
         }}
       >
