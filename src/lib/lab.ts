@@ -16,44 +16,39 @@ export type LabProject = {
   status: LabStatus;
   sector: Sector;
   oneLiner: string;
+  /** small label shown beside the title, e.g. "Patent pending" */
+  note?: string;
   description: string;
   tech: string[];
   updates: LabUpdate[];
   links?: { label: string; href: string }[];
 };
 
-// Sample placeholder content — swap in real projects and log entries
-// whenever. This is a plain array, no build step or CMS required.
+// Add dated entries to `updates` as the work moves; the log toggle
+// appears on a card once it has at least one entry.
 export const labProjects: LabProject[] = [
   {
-    id: "sample-project-one",
-    title: "[Project title goes here]",
+    id: "wasl-health",
+    title: "Wasl Health",
     status: "active",
     sector: "civic",
-    oneLiner: "One sentence on what this actually is, written in your own voice.",
+    note: "Patent pending",
+    oneLiner:
+      "Connecting clinicians in medical deserts and conflict zones with volunteer specialists abroad, for the cases they shouldn't have to face alone.",
     description:
-      "Placeholder description — swap this out with the real problem you're working on, what you're building or investigating, and why it's interesting to you. This is meant to read like a lab notebook entry, not a résumé bullet.",
-    tech: ["Tech", "Stack", "Goes", "Here"],
-    updates: [
-      {
-        date: "2026-09-10",
-        note: "Sample log entry — replace with a real dated update once you're ready to start posting.",
-      },
-      {
-        date: "2026-09-03",
-        note: "Another sample entry, to show how the log stacks once there's more than one update.",
-      },
-    ],
+      "A patent-pending physician consultation platform I co-founded and lead engineering on. A clinician in Sudan, Gaza or Ukraine can share the key details of a difficult case, including labs and images, and get matched to a verified specialist by specialty, shared language, workload and urgency. If a specialist declines or goes quiet, the case is reassigned automatically so nothing waits. Consultations adapt to the bandwidth available (video, voice or secure messaging), and the safety layer is built for people at risk: relayed end-to-end encrypted calls, stripped location metadata, pseudonymous identities and credential verification.",
+    tech: ["Full-stack", "Matching Algorithms", "End-to-End Encryption", "Real-time Video & Voice", "Security"],
+    updates: [],
   },
   {
-    id: "sample-project-two",
-    title: "[Another project, paused for now]",
-    status: "paused",
+    id: "endometriosis",
+    title: "Endometriosis Diagnostic Pathways & Disparities",
+    status: "active",
     sector: "academic",
-    oneLiner: "A second placeholder so you can see how multiple cards sit side by side.",
+    oneLiner: "Why does endometriosis take so long to diagnose, and who waits the longest?",
     description:
-      "This one has no log entries yet — that state renders fine too, the log toggle just won't appear until there's something to show.",
-    tech: ["Placeholder"],
+      "Independent research using longitudinal EHR and participant survey data from the NIH All of Us Research Program, through the Researcher Workbench (OMOP). I'm reconstructing patients' diagnostic trajectories to measure the gap between first documented symptoms and a recorded diagnosis, looking for early clinical signals and missed chances to intervene sooner. From there, statistical modeling, machine learning and interpretable AI to find what predicts a prolonged diagnostic interval, and how that differs across demographic and socioeconomic groups.",
+    tech: ["Python", "R", "SQL", "OMOP", "Statistical Modeling", "Interpretable ML", "Biostatistics"],
     updates: [],
   },
 ];

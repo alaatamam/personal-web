@@ -5,14 +5,57 @@ import Reveal from "@/components/Reveal";
 import { TagRow } from "@/components/Tags";
 import type { Entry } from "@/lib/entries";
 
-/* the first project runs full width as the feature; the rest pair up */
-export default function ProjectShowcase({ items }: { items: Entry[] }) {
+/* the first project runs full width as the feature; the rest pair up.
+   older civic projects sit folded away underneath */
+export default function ProjectShowcase({ items, pastItems = [] }: { items: Entry[]; pastItems?: Entry[] }) {
+  const [pastOpen, setPastOpen] = useState(false);
+
   return (
-    <div className="grid gap-5 md:grid-cols-2">
-      {items.map((e, i) => (
-        <ProjectCard key={e.id} entry={e} index={i} feature={i === 0} />
-      ))}
-    </div>
+    <>
+      <div className="grid gap-5 md:grid-cols-2">
+        {items.map((e, i) => (
+          <ProjectCard key={e.id} entry={e} index={i} feature={i === 0} />
+        ))}
+      </div>
+
+      {pastItems.length > 0 && (
+        <div className="mt-12 border-t border-[var(--border)] pt-6">
+          <button
+            type="button"
+            onClick={() => setPastOpen((v) => !v)}
+            aria-expanded={pastOpen}
+            aria-controls="past-civic-projects"
+            className="group flex w-full items-center justify-between gap-4 text-left"
+          >
+            <span>
+              <span className="font-display text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
+                Civic-minded past projects
+              </span>
+              <span className="mt-1 block text-sm text-[var(--muted-dim)]">
+                Software for nonprofits, Congress and campus safety &middot; {pastItems.length} projects
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition group-hover:border-[var(--civic)] group-hover:text-[var(--civic)]"
+              style={{ transform: pastOpen ? "rotate(180deg)" : "none", transition: "transform 0.35s ease" }}
+            >
+              &darr;
+            </span>
+          </button>
+
+          <div id="past-civic-projects" className={`details-collapse ${pastOpen ? "expanded" : ""}`}>
+            <div>
+              <div className="-mx-2 grid gap-5 px-2 pb-8 pt-8 md:grid-cols-2">
+                {pastItems.map((e, i) => (
+                  <ProjectCard key={e.id} entry={e} index={items.length + i} feature={false} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

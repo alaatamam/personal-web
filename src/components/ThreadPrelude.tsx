@@ -13,20 +13,26 @@ import { clamp, prog, easeInOut, easeOut } from "@/lib/motion";
 type Chapter = { lead: string; detail: string; current?: boolean };
 
 const CHAPTERS: Chapter[] = [
-  { lead: "An AI / ML engineer", detail: "machine learning, NLP and data pipelines, built end to end" },
   {
-    lead: "who has worked at the United Nations,",
-    detail: "Development Coordination Office · ML & ETL across 140 member countries",
-  },
-  { lead: "researched AI safety at UC Berkeley,", detail: "Center for Human-Compatible AI" },
-  {
-    lead: "graduated from Northeastern University,",
-    detail: "Data Science · Computer Science · International Affairs",
-  },
-  {
-    lead: "and now leads data science at United Way.",
-    detail: "Sr. Manager of Data Science & Analytics · United Way of Massachusetts Bay",
+    lead: "A Sr. Manager of Data Science,",
+    detail: "leading data science & analytics at United Way of Massachusetts Bay",
     current: true,
+  },
+  {
+    lead: "an AI / ML engineer,",
+    detail: "ML, NLP & LLM systems · United Nations · UC Berkeley CHAI",
+  },
+  {
+    lead: "a biostatistician,",
+    detail: "longitudinal EHR modeling · endometriosis diagnostic disparities with NIH All of Us",
+  },
+  {
+    lead: "a bioinformatician,",
+    detail: "mining biomedical literature and data for therapeutic targets and mechanisms",
+  },
+  {
+    lead: "and a builder of health technology.",
+    detail: "Co-founder & lead engineer · Wasl Health",
   },
 ];
 

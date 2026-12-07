@@ -29,6 +29,8 @@ export type Entry = {
   bullets?: string[];
   tech: string[];
   links?: { label: string; href: string }[];
+  /** tucked under "Civic-minded past projects" instead of the main project grid */
+  pastCivic?: boolean;
   /** the one number or fact a showcase card leads with */
   highlight?: { value: string; label: string };
 };
@@ -147,8 +149,59 @@ export const entries: Entry[] = [
     tech: ["Pharmacology", "Inventory Management", "Regulatory Compliance"],
   },
   {
+    id: "wasl",
+    category: "project",
+    sector: "civic",
+    title: "Wasl Health",
+    org: "Co-founder & lead engineer · Physician consultation platform · Patent pending",
+    time: "Aug 2026 – Present",
+    current: true,
+    desc: "I co-founded and lead engineering on a patent-pending platform that connects clinicians in medical deserts and conflict zones with verified volunteer specialists abroad, so a doctor facing a difficult case can share the key clinical details, lab results and images and get a second opinion from someone who has seen it before.",
+    bullets: [
+      "Built the platform connecting clinicians in Sudan, Gaza and Ukraine with verified volunteer specialists for consultations on difficult cases.",
+      "Designed an automated case-matching algorithm that weighs specialty, shared language, workload and urgency, falls back to related expertise, and reassigns automatically when a specialist declines or doesn't respond in time, so no case waits.",
+      "Engineered bandwidth-adaptive consultations (video, voice and secure messaging) for unreliable connections.",
+      "Layered in safety for at-risk users: relayed end-to-end encrypted calls, location-metadata stripping, pseudonymous identities and credential verification.",
+    ],
+    tech: ["Full-stack", "Matching Algorithms", "End-to-End Encryption", "Real-time Video & Voice", "Security"],
+    highlight: { value: "3", label: "conflict zones it's built for: Sudan, Gaza and Ukraine" },
+  },
+  {
+    id: "endometriosis",
+    category: "project",
+    sector: "academic",
+    title: "Endometriosis Diagnostic Pathways & Disparities",
+    org: "Independent research · NIH All of Us Research Program",
+    time: "Nov 2026 – Present",
+    current: true,
+    desc: "Endometriosis often takes years to diagnose. I'm using longitudinal EHR and participant survey data to understand why — which clinical, demographic and socioeconomic factors drive the delay, and who it falls on hardest.",
+    bullets: [
+      "Investigating clinical, demographic and socioeconomic drivers of delayed diagnosis using longitudinal EHR and survey data from the NIH All of Us Researcher Workbench (OMOP).",
+      "Reconstructing patient diagnostic trajectories to quantify the interval between first documented symptoms and recorded diagnosis, identifying early clinical indicators and missed opportunities for earlier intervention.",
+      "Applying statistical modeling, machine learning and interpretable AI to identify predictors of prolonged diagnostic intervals and quantify disparities across demographic and socioeconomic groups.",
+    ],
+    tech: ["Python", "R", "SQL", "OMOP", "Statistical Modeling", "Interpretable ML", "Biostatistics"],
+    highlight: { value: "NIH All of Us", label: "longitudinal EHR + survey data" },
+  },
+  {
+    id: "cardio-nlp",
+    category: "project",
+    sector: "academic",
+    title: "Cardiovascular Therapeutics NLP",
+    org: "Data scientist & biostatistician · Northeastern University",
+    time: "May 2023 – Jan 2025",
+    desc: "I built an NLP pipeline that reads published cardiovascular research and pulls out mechanistic insights and therapeutic targets, then linked those signals to real compounds and biotech products to compare treatment strategies and R&D pipelines.",
+    bullets: [
+      "Developed a Python NLP pipeline to extract mechanistic insights and therapeutic targets from 80+ published cardiovascular studies, surfacing 7 therapeutic targets and treatment efficacy signals.",
+      "Curated and integrated structured datasets of cardiovascular therapies and biotech products, linking NLP-derived signals to compound- and product-level metadata for comparative analysis.",
+    ],
+    tech: ["Python", "NLP", "Biomedical Literature", "Data Curation"],
+    highlight: { value: "7", label: "therapeutic targets surfaced from 80+ studies" },
+  },
+  {
     id: "code4community",
     category: "project",
+    pastCivic: true,
     sector: "civic",
     title: "Code4Community",
     org: "Full-stack developer, Boston-based nonprofits",
@@ -170,6 +223,7 @@ export const entries: Entry[] = [
   {
     id: "civicconnect",
     category: "project",
+    pastCivic: true,
     sector: "civic",
     title: "CivicConnect",
     org: "Full-stack developer & communications liaison",
@@ -188,6 +242,7 @@ export const entries: Entry[] = [
   {
     id: "bigsister",
     category: "project",
+    pastCivic: true,
     sector: "civic",
     title: "Big Sister App",
     org: "Co-founder & full-stack developer",

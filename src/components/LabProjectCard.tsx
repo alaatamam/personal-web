@@ -44,7 +44,17 @@ export default function LabProjectCard({
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--muted-dim)]">
             Entry No. {String(index + 1).padStart(2, "0")}
           </p>
-          <h3 className="font-display mt-1 text-lg font-semibold text-[var(--text)]">{p.title}</h3>
+          <h3 className="font-display mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-[var(--text)]">
+            {p.title}
+            {p.note && (
+              <span
+                className="rounded-full border px-2 py-0.5 font-mono text-[9px] font-normal uppercase tracking-wider"
+                style={{ color, borderColor: `color-mix(in srgb, ${color} 50%, transparent)` }}
+              >
+                {p.note}
+              </span>
+            )}
+          </h3>
         </div>
         <span
           className="lab-stamp"

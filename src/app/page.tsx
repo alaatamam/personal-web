@@ -51,7 +51,8 @@ const coursework = [
 ];
 
 const experience = entries.filter((e) => e.category === "experience");
-const projects = entries.filter((e) => e.category === "project");
+const projects = entries.filter((e) => e.category === "project" && !e.pastCivic);
+const pastCivicProjects = entries.filter((e) => e.category === "project" && e.pastCivic);
 const wnya = entries.find((e) => e.id === "wnya")!;
 
 /* ---------- PAGE ---------- */
@@ -89,11 +90,11 @@ export default function Home() {
             <SectionHeader
               index="02"
               kicker="Projects"
-              title="Things I've shipped"
-              intro="Software for nonprofits, Congress and campus safety, built for people who depend on it working."
+              title="Things I've built"
+              intro="Health technology and research, built for the people and patients who depend on it working."
             />
             <div className="mt-10">
-              <ProjectShowcase items={projects} />
+              <ProjectShowcase items={projects} pastItems={pastCivicProjects} />
             </div>
           </section>
 
